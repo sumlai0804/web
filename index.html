@@ -1,1003 +1,580 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>韓國初冬 9 日 8 夜自駕與名廚觀展全指南</title>
-  <style>
-    /* CSS Reset & Core System */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
-
-    /* Layout & Header */
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0369a1 100%);
-      color: #ffffff;
-      padding: 1.25rem 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-      border-bottom: 3px solid #38bdf8;
-    }
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      width: 100%;
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-    }
-    .header-title h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #f8fafc;
-    }
-    .header-title p {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-top: 0.2rem;
-    }
-    .badge-pill {
-      background-color: rgba(56, 189, 248, 0.2);
-      border: 1px solid #38bdf8;
-      color: #e0f2fe;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.3rem 0.75rem;
-      border-radius: 9999px;
-      white-space: nowrap;
-    }
-
-    /* Tab Bar */
-    .tab-bar {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding-bottom: 0.25rem;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tab-bar::-webkit-scrollbar { display: none; }
-    .nav-tab {
-      background: #334155;
-      color: #cbd5e1;
-      border: none;
-      padding: 0.5rem 0.9rem;
-      border-radius: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .nav-tab.active {
-      background: #0284c7;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
-    }
-
-    /* Main Container */
-    main {
-      padding: 1.25rem 1rem 4rem;
-    }
-
-    /* Quick Highlight Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-    .stat-card {
-      background: #ffffff;
-      border-radius: 0.75rem;
-      padding: 0.85rem 1rem;
-      border-left: 4px solid #0284c7;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .stat-card.amber { border-left-color: #f59e0b; }
-    .stat-card.green { border-left-color: #10b981; }
-    .stat-card.purple { border-left-color: #8b5cf6; }
-    .stat-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #64748b;
-    }
-    .stat-value {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-top: 0.2rem;
-    }
-    .stat-sub {
-      font-size: 0.75rem;
-      color: #64748b;
-    }
-
-    /* Day Chips Filter */
-    .chip-scroller {
-      display: flex;
-      gap: 0.4rem;
-      overflow-x: auto;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
-      -webkit-overflow-scrolling: touch;
-    }
-    .chip-scroller::-webkit-scrollbar { display: none; }
-    .chip {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #475569;
-      padding: 0.4rem 0.8rem;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-    .chip.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-
-    /* Day Cards */
-    .day-card {
-      background: #ffffff;
-      border-radius: 1rem;
-      border: 1px solid #e2e8f0;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .day-card.featured {
-      border: 2px solid #0284c7;
-    }
-    .day-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .day-badge-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .day-number {
-      background: #0284c7;
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 900;
-      width: 2.2rem;
-      height: 2.2rem;
-      border-radius: 0.6rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .day-heading {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .day-subheading {
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-top: 0.15rem;
-    }
-
-    /* Timeline & Grid Slots */
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.85rem;
-    }
-    .slot {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .slot.highlight {
-      background: #f0f9ff;
-      border-color: #bae6fd;
-    }
-    .slot.alert {
-      background: #fffbeb;
-      border-color: #fde68a;
-    }
-    .slot-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #0284c7;
-      margin-bottom: 0.4rem;
-    }
-    .slot.alert .slot-meta { color: #b45309; }
-    .slot-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 0.35rem;
-    }
-    .slot-body {
-      font-size: 0.8rem;
-      color: #475569;
-      line-height: 1.5;
-      margin-bottom: 0.75rem;
-    }
-    .tip-box {
-      background: #ffffff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 0.5rem;
-      padding: 0.5rem 0.65rem;
-      font-size: 0.75rem;
-      color: #334155;
-      margin-bottom: 0.75rem;
-    }
-    .btn-copy {
-      align-self: flex-start;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #0284c7;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.35rem 0.65rem;
-      border-radius: 0.375rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .btn-copy:hover {
-      background: #e0f2fe;
-      border-color: #0284c7;
-    }
-
-    /* Content Panels */
-    .panel {
-      background: #ffffff;
-      border-radius: 1rem;
-      border: 1px solid #e2e8f0;
-      padding: 1.5rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .panel h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 1rem;
-      padding-left: 0.6rem;
-      border-left: 4px solid #0284c7;
-    }
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.75rem 0.9rem;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.5rem;
-      margin-bottom: 0.6rem;
-      font-size: 0.82rem;
-      color: #334155;
-      cursor: pointer;
-    }
-    .checklist-item input { margin-top: 0.2rem; }
-
-    /* Calculator */
-    .calc-flex {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .calc-input-wrap label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #64748b;
-      margin-bottom: 0.35rem;
-    }
-    .calc-input-wrap input {
-      width: 100%;
-      padding: 0.65rem 0.85rem;
-      font-size: 1.1rem;
-      font-weight: 800;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.5rem;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-    .calc-btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .calc-preset {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      color: #475569;
-      padding: 0.4rem 0.75rem;
-      border-radius: 0.375rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 0.75rem 1.4rem;
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      border: 1px solid #334155;
-      opacity: 0;
-      transition: all 0.25s ease-out;
-      pointer-events: none;
-      z-index: 100;
-    }
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-
-  <!-- Toast Notification -->
-  <div id="toast">已複製韓文名稱！</div>
-
-  <!-- Header -->
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="header-title">
-          <h1>🇰🇷 韓國初冬 9 日 8 夜自駕與名廚觀展指南</h1>
-          <p>11.27 (五) — 12.05 (六) · 首爾 (弘大) ➔ 慶州 (自駕) ➔ 浦項 ➔ 大邱 ➔ 首爾站預辦登機</p>
-        </div>
-        <span class="badge-pill">高鐵快車 &amp; 安全升級版</span>
-      </div>
-
-      <nav class="tab-bar">
-        <button id="btn-tab-itinerary" class="nav-tab active" onclick="showTab('itinerary')">🗓️ 9 日完整行程</button>
-        <button id="btn-tab-rental" class="nav-tab" onclick="showTab('rental')">🚗 租車 &amp; KTX 攻略</button>
-        <button id="btn-tab-safety" class="nav-tab" onclick="showTab('safety')">🛡️ 安全、穿搭與清單</button>
-        <button id="btn-tab-converter" class="nav-tab" onclick="showTab('converter')">💰 匯率計算機</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- TAB 1: ITINERARY -->
-    <section id="tab-itinerary">
-      
-      <!-- Key Highlights -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">D4 南下高鐵 (11/30)</div>
-          <div class="stat-value">KTX 029 (10:58)</div>
-          <div class="stat-sub">外賣紫菜飯卷上車 · 13:06 抵慶州</div>
-        </div>
-        <div class="stat-card amber">
-          <div class="stat-label">D4 慶州首餐名店</div>
-          <div class="stat-value">新羅製麵 (신라제면)</div>
-          <div class="stat-sub">取車直奔皇理團路 · 辣炒章魚刀削麵</div>
-        </div>
-        <div class="stat-card green">
-          <div class="stat-label">D9 北上高鐵 (12/05)</div>
-          <div class="stat-value">KTX 028 (10:24)</div>
-          <div class="stat-sub">12:33 抵首爾 · 充裕時間預辦登機</div>
-        </div>
-        <div class="stat-card purple">
-          <div class="stat-label">D9 神級通關</div>
-          <div class="stat-value">首爾站市區預辦登機</div>
-          <div class="stat-sub">大韓行李直掛香港 · 專用通道免排隊</div>
-        </div>
-      </div>
-
-      <!-- Filter Chips -->
-      <div class="chip-scroller">
-        <button class="chip active" onclick="filterDays('all', this)">全部 9 天</button>
-        <button class="chip" onclick="filterDays('1', this)">D1 抵達/弘大/排骨鍋/豚壽百</button>
-        <button class="chip" onclick="filterDays('2', this)">D2 Onion/MMCA/Mimiok/Doughroom</button>
-        <button class="chip" onclick="filterDays('3', this)">D3 延南/Kaden/Sam Kim</button>
-        <button class="chip" onclick="filterDays('4', this)">D4 KTX 029/新羅製麵/普門湖</button>
-        <button class="chip" onclick="filterDays('5', this)">D5 佛國寺/磨石豆腐/炭火韓牛</button>
-        <button class="chip" onclick="filterDays('6', this)">D6 浦項Space Walk/千年韓牛</button>
-        <button class="chip" onclick="filterDays('7', this)">D7 大邱胡同/西門市場/前山</button>
-        <button class="chip" onclick="filterDays('8', this)">D8 慶州校村月精橋/慢活</button>
-        <button class="chip" onclick="filterDays('9', this)">D9 KTX 028/預辦登機/返港</button>
-      </div>
-
-      <!-- Day 1 -->
-      <div class="day-card" data-day="1">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number">D1</span>
-            <div>
-              <div class="day-heading">11 月 27 日 (五) · 仁川 T2 ➔ 弘大 Airbnb ➔ 排骨湯 ➔ 24h 豚壽百</div>
-              <div class="day-subheading">AREX 直達弘大，進房先用探測器與貼紙仔檢查安全，深夜享用滾燙豬骨湯飯</div>
-            </div>
-          </div>
-          <span class="badge-pill" style="border-color:#cbd5e1; color:#475569;">弘大住宿</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>17:45 - 19:30</span><span>AREX 一般列車</span></div>
-              <div class="slot-title">仁川機場 T2 ➔ 弘大入口</div>
-              <div class="slot-body">出關後直落地庫 B1 乘搭 AREX 一般列車（4,950 won，53 分鐘直達弘大），出站步行至 Airbnb Check-in。</div>
-              <div class="tip-box">💡 進房第一時間用防偷窺探測器檢查浴室及插座，貼紙仔備用遮蓋。</div>
-            </div>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>20:00 - 22:00</span><span>暖胃老店</span></div>
-              <div class="slot-title">李太祖 / 二代祖脊骨土豆湯</div>
-              <div class="slot-body">享用滾燙、骨肉分離的香辣大豬骨湯與軟稔馬鈴薯，食完務必加紫菜白飯炒底，為初冬第一夜完美暖胃。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('이대조뼈다귀', '李太祖排骨湯')">📋 複製韓文名</button>
-          </div>
-          <div class="slot highlight">
-            <div>
-              <div class="slot-meta"><span>23:00 - 02:00</span><span>24 小時深夜名店</span></div>
-              <div class="slot-title">豚壽百 弘大直營店 (돈수백)</div>
-              <div class="slot-body">24 小時無休！深夜宵夜必叫「豚壽百套餐」，包含白濁濃郁大骨湯、白飯、麵線以及用小火保溫的鮮嫩白切肉。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('돈수백 홍대직영점', '豚壽百 弘大店')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 2 -->
-      <div class="day-card featured" data-day="2">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number">D2</span>
-            <div>
-              <div class="day-heading">11 月 28 日 (六) · Onion 早餐 · MMCA 徐道濩特展 · Mimiok 水芹菜米線 · Doughroom</div>
-              <div class="day-subheading">三清洞文藝 ➔ 龍山排隊名物 ➔ 米芝蓮手工生麵晚餐（星期六全日順路無阻）</div>
-            </div>
-          </div>
-          <span class="badge-pill">藝文美食精華日</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>08:30 - 09:45</span><span>韓屋早晨</span></div>
-              <div class="slot-title">Cafe Onion 安國店</div>
-              <div class="slot-body">坐在傳統韓屋中庭，享用招牌糖霜雪山麵包（Pandoro）配熱美式咖啡。食完漫步 10 分鐘直達 MMCA。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('어니언 안국', 'Cafe Onion 安國')">📋 複製韓文名</button>
-          </div>
-          <div class="slot highlight">
-            <div>
-              <div class="slot-meta"><span>10:00 - 12:30</span><span>徐道濩特展</span></div>
-              <div class="slot-title">MMCA 首爾館 · 徐道濩個展</div>
-              <div class="slot-body">欣賞透光織物建築與 500 件精緻裝置。若網上門票提前額滿，09:45 前到現場門口排隊買保留之 50% Walk-in 門票！</div>
-              <div class="tip-box">💡 <strong>Plan B 備案</strong>：若買唔到飛，即轉行步程 5 分鐘之北村韓屋村（嘉會洞韓屋坡道、白麟濟家屋、TAMBURINS 旗艦店）。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('국립현대미술관 서울', 'MMCA 首爾館')">📋 複製韓文名</button>
-          </div>
-          <div class="slot alert">
-            <div>
-              <div class="slot-meta"><span>13:00 - 14:30</span><span>排隊名物</span></div>
-              <div class="slot-title">Mimiok (미미옥 新龍山)</div>
-              <div class="slot-body">韓屋人氣名店！必食水芹菜牛胸肉米線及沙煲牛肉鍋。</div>
-              <div class="tip-box" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">
-                ⚠️ <strong>排隊提醒</strong>：午市無得提前訂座！12:00 睇完展即用 CatchTable App 遠程取號，避免現場久候。
-              </div>
-            </div>
-            <button class="btn-copy" onclick="copyText('미미옥 신용산점', 'Mimiok 新龍山')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>19:00 - 21:00</span><span>米芝蓮手工意粉</span></div>
-              <div class="slot-title">Doughroom 光化門店</div>
-              <div class="slot-body">由龍山乘地鐵直達光化門僅 15 分鐘！享用手工鮮製意粉與黑松露濃汁（星期六全日營業，CatchTable 提早預約）。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('도우룸 광화문', 'Doughroom 光化門')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 3 -->
-      <div class="day-card" data-day="3">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number">D3</span>
-            <div>
-              <div class="day-heading">11 月 29 日 (日) · 延南望遠漫步 · Udon Kaden 烏冬 · 晚宴 Osteria Sam Kim</div>
-              <div class="day-subheading">集中在弘大合井周邊，品嚐鄭鎬泳手打煙韌烏冬與 Sam Kim 主廚頂級手工生麵</div>
-            </div>
-          </div>
-          <span class="badge-pill">名廚雙享</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>10:00 - 12:30</span><span>文青散策</span></div>
-              <div class="slot-title">延南洞公園 · Comore 咖啡</div>
-              <div class="slot-body">京義線森林公園散步，前往東橋洞安靜名店 꼬모레커피 (Comore) 歎杯精準淺焙手沖單品咖啡。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('꼬모레커피', 'Comore 咖啡')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>13:00 - 16:30</span><span>名廚手打烏冬</span></div>
-              <div class="slot-title">Udon Kaden (우동카덴) ➔ 望遠市場</div>
-              <div class="slot-body">鄭鎬泳主廚名店之酥脆炸雞塊冷拌烏冬，手打麵條彈牙無比！餐後順道漫步望遠市場品嚐在地小食。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('우동카덴', 'Udon Kaden')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>19:30 - 21:30</span><span>星級意式美饌</span></div>
-              <div class="slot-title">Osteria Sam Kim (오스테리아 샘킴)</div>
-              <div class="slot-body">合井站 8 號出口新址。名廚 Sam Kim 主理之精緻手工生麵意粉與特色意式料理（CatchTable 提早預約）。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('오스테리아 샘킴', 'Osteria Sam Kim')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 4 -->
-      <div class="day-card featured" data-day="4">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number" style="background:#f59e0b;">D4</span>
-            <div>
-              <div class="day-heading">11 月 30 日 (一) · KTX 029 直達快車 · 取車 · 新羅製麵 · LAHAN SELECT Check-in</div>
-              <div class="day-subheading">10:58 首爾開車（外賣飯卷上車食）➔ 13:06 慶州站取車 ➔ 直奔皇理團路新羅製麵</div>
-            </div>
-          </div>
-          <span class="badge-pill">自駕啟程</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot highlight">
-            <div>
-              <div class="slot-meta"><span>10:58 - 13:06</span><span>KTX 029 直達快車 (2小時8分)</span></div>
-              <div class="slot-title">首爾站 ➔ 慶州站 取車</div>
-              <div class="slot-body">首爾站買麻油紫菜飯卷或 Egg Drop 上車享用。13:06 抵慶州站，大堂 Lotte 櫃檯出示 IDP、香港駕照、護照與信用卡取車。</div>
-              <div class="tip-box">💡 Hyundai Avante / Sonata 車尾箱深，橫放 1 個 30 吋 + 1 個 26 吋大行李箱毫無問題。</div>
-            </div>
-          </div>
-          <div class="slot alert">
-            <div>
-              <div class="slot-meta"><span>13:45 - 15:15</span><span>慶州必食名店</span></div>
-              <div class="slot-title">新羅製麵 (신라제면 皇理團路)</div>
-              <div class="slot-body">取車直奔！必點辣炒章魚拌刀削麵（낙지비빔칼국수）配千層薄脆馬鈴薯煎餅（감자전），食完加飯炒底超香濃！</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('신라제면', '新羅製麵')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>15:45 - 20:30</span><span>湖畔酒店 &amp; 絕美夜景</span></div>
-              <div class="slot-title">LAHAN SELECT ➔ 東宮與月池</div>
-              <div class="slot-body">普門湖畔酒店 Check-in 放低行李小休，品嚐原隻熟成紅柿雪葩，夜遊東宮與月池欣賞無懈可擊的古建築燈光倒影。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('동궁과 월지', '東宮與月池')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 5 -->
-      <div class="day-card" data-day="5">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number">D5</span>
-            <div>
-              <div class="day-heading">12 月 01 日 (二) · 佛國寺 · 磨石嫩豆腐 · 崔榮華餅 · 營養炭火烤肉</div>
-              <div class="day-subheading">世界文化遺產與連續 10 年藍絲帶認證海鮮嫩豆腐鍋，晚宴 50 年老字號韓牛肋條肉</div>
-            </div>
-          </div>
-          <span class="badge-pill">慶州名勝</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>09:30 - 12:00</span><span>世界文化遺產</span></div>
-              <div class="slot-title">佛國寺 &amp; 石窟庵</div>
-              <div class="slot-body">自駕直上佛國寺與石窟庵，欣賞新羅千年石造拱橋與初冬靜謐禪意古蹟。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('불국사', '佛國寺')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>12:30 - 16:30</span><span>藍絲帶認證</span></div>
-              <div class="slot-title">磨石嫩豆腐 ➔ 崔榮華餅</div>
-              <div class="slot-body">享用豆香極濃海鮮嫩豆腐鍋，午後漫步大陵苑，買剛出爐正宗崔榮華薄皮紅豆餅。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('맷돌순두부', '磨石嫩豆腐')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>18:00 - 20:30</span><span>50 年老字號韓牛</span></div>
-              <div class="slot-title">營養炭火烤肉 (영양숯불갈비)</div>
-              <div class="slot-body">專攻頂級韓牛肋條肉，鹽烤與秘製蒜味醬汁調味烤肉極度驚艷！</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('영양숯불갈비', '營養炭火烤肉')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 6 -->
-      <div class="day-card" data-day="6">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number" style="background:#0d9488;">D6</span>
-            <div>
-              <div class="day-heading">12 月 02 日 (三) · 浦項 Space Walk · 竹島市場海鮮 · 慶州千年韓牛</div>
-              <div class="day-subheading">海風強勁，Salomon XT-6 GORE-TEX 防滑鞋底與防風外套大派用場</div>
-            </div>
-          </div>
-          <span class="badge-pill">浦項海岸</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>09:30 - 12:30</span><span>空中過山車步道</span></div>
-              <div class="slot-title">浦項環形 Space Walk</div>
-              <div class="slot-body">挑戰空中過山車造型鐵軌步道，飽覽無敵海景。海風強勁，行走時握緊扶手。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('포항 스페이스워크', 'Space Walk')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>13:00 - 16:30</span><span>新鮮刺身</span></div>
-              <div class="slot-title">竹島市場 ➔ 虎尾岬</div>
-              <div class="slot-body">享用肥美刺身海鮮與水生魚片，午後參觀九龍浦日式家屋或虎尾岬相生之手。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('죽도시장', '竹島市場')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>18:30 - 21:00</span><span>農會精肉食堂</span></div>
-              <div class="slot-title">千年韓牛 普門店</div>
-              <div class="slot-body">自己在肉櫃挑選頂級雪花韓牛，即買即用炭火現烤，肉質鮮嫩超高性價比！</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('천년한우 보문점', '千年韓牛普門店')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 7 -->
-      <div class="day-card" data-day="7">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number">D7</span>
-            <div>
-              <div class="day-heading">12 月 03 日 (四) · 大邱近代胡同 · 西門市場 · 前山展望台夜景</div>
-              <div class="day-subheading">大邱一日自駕漫遊，登高飽覽萬家燈火八公山夜景</div>
-            </div>
-          </div>
-          <span class="badge-pill">大邱自駕</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>09:30 - 12:30</span><span>歷史復古</span></div>
-              <div class="slot-title">金光石路 ➔ 近代文化胡同</div>
-              <div class="slot-body">漫步青蘿之丘、三一運動 90 階梯與哥德式桂山聖堂，充滿歷史復古情懷。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('대구 근대골목', '大邱近代胡同')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>13:00 - 16:30</span><span>在地小食巡禮</span></div>
-              <div class="slot-title">西門市場 ➔ 東城路商圈</div>
-              <div class="slot-body">品嚐大邱薄皮餃子、刀切麵與辣炒年糕，下午逛東城路潮流步行街。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('서문시장', '西門市場')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>17:30 - 21:00</span><span>萬家燈火</span></div>
-              <div class="slot-title">前山展望台夜景 ➔ 返慶州</div>
-              <div class="slot-body">開車上山欣賞大邱全景璀璨夜景，隨後自駕返回慶州酒店休息。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('앞산전망대', '前山展望台')">📋 複製韓文名</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 8 -->
-      <div class="day-card" data-day="8">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number" style="background:#8b5cf6;">D8</span>
-            <div>
-              <div class="day-heading">12 月 04 日 (五) · 慶州校村月精橋散策 · 大邱隨心遊</div>
-              <div class="day-subheading">免收拾行李的極致慢活日，自由探索慶州校村與大邱景點</div>
-            </div>
-          </div>
-          <span class="badge-pill">極致慢活</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>白天</span><span>古樸木造迴廊</span></div>
-              <div class="slot-title">慶州校村 &amp; 月精橋</div>
-              <div class="slot-body">漫步慶州校村韓屋村，穿過古樸美麗的木造月精橋，享受悠閒寧靜時光。</div>
-            </div>
-            <button class="btn-copy" onclick="copyText('월정교', '月精橋')">📋 複製韓文名</button>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>夜晚</span><span>自駕小酌</span></div>
-              <div class="slot-title">大邱 E-World / 皇理團路夜遊</div>
-              <div class="slot-body">可開車至大邱 83 塔欣賞燈飾，或於慶州傳統韓屋居酒屋小酌放鬆。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Day 9 -->
-      <div class="day-card featured" data-day="9">
-        <div class="day-card-header">
-          <div class="day-badge-wrap">
-            <span class="day-number" style="background:#10b981;">D9</span>
-            <div>
-              <div class="day-heading">12 月 05 日 (六) · 慶州站還車 ➔ KTX 028 (10:24) ➔ 首爾站市區預辦登機 ➔ 仁川專用通道</div>
-              <div class="day-subheading">12:33 抵首爾站直奔 B2 託運行李直掛香港，多出 4 小時兩手空空採購！</div>
-            </div>
-          </div>
-          <span class="badge-pill">輕鬆登機</span>
-        </div>
-        <div class="slots-grid">
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>09:15 - 12:33</span><span>KTX 028 直達快車 (2小時9分)</span></div>
-              <div class="slot-title">慶州站還車 ➔ KTX 飛返首爾</div>
-              <div class="slot-body">09:15 退房加滿油，09:45 慶州站 Lotte 還車。搭乘 10:24 KTX 028 直達快車，12:33 準時抵達首爾站！</div>
-              <div class="tip-box">車程中用手機劃定當日 17:20 AREX 直達車票。</div>
-            </div>
-          </div>
-          <div class="slot highlight">
-            <div>
-              <div class="slot-meta"><span>12:45 - 13:15</span><span>神級特權</span></div>
-              <div class="slot-title">首爾站市區預辦登機 (City Check-in)</div>
-              <div class="slot-body">落火車直落 B2 樓。出示 AREX 17:20 車票與大韓機票，在專屬櫃檯辦理登機、託運大行李箱（直掛香港），並於隔壁蓋好出境章！</div>
-              <div class="tip-box">✨ 13:15 手中只剩下護照與隨身包，完全免提大行李。</div>
-            </div>
-          </div>
-          <div class="slot">
-            <div>
-              <div class="slot-meta"><span>13:30 - 20:00</span><span>專用通道光速出境</span></div>
-              <div class="slot-title">延南磨坊 ➔ 樂天超市 ➔ 仁川 T2 專用道</div>
-              <div class="slot-body">兩手空空在舊車站延南磨坊歎芝麻拿鐵、旁邊樂天超市掃貨。搭 17:20 AREX 到機場（18:11 抵達），走「市區航站專用通道」免排隊 3 分鐘進禁區，等 20:00 起飛返港！</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- TAB 2: TRANSPORT & RENTAL -->
-    <section id="tab-rental" class="hidden">
-      <div class="panel">
-        <h3>🚗 慶州站 Lotte Rent-a-Car 租車核心指南</h3>
-        <ul style="padding-left: 1.25rem; font-size: 0.85rem; color: #334155; line-height: 1.75;">
-          <li><strong>取車時間</strong>：11 月 30 日 (D4) 約 13:15（KTX 029 13:06 抵達慶州站大堂 Lotte 櫃檯）。</li>
-          <li><strong>還車時間</strong>：12 月 05 日 (D9) 約 09:45（剛好在 5 天 120 小時合約期內，還車後搭 10:24 KTX 028 快車）。</li>
-          <li><strong>推薦車型</strong>：Hyundai Avante (G) 汽油版（或升級 Hyundai Sonata 中大型房車，高速更靜）。</li>
-          <li><strong>司機必備 4 大文件（實體正本）</strong>：
-            <br>1. 香港國際駕駛執照 (IDP 正本，需蓋 B 類章)
-            <br>2. 香港實體駕駛執照正本
-            <br>3. 護照正本
-            <br>4. 司機本人實體信用卡 (Visa/Mastercard，需開通海外簽賬)
-          </li>
-          <li><strong>導航技巧</strong>：韓國導航使用 Naver Map，直接搜尋電話號碼或韓文名稱，準確率達 100%。</li>
-        </ul>
-      </div>
-
-      <div class="panel">
-        <h3>🚄 兩大直達高鐵班次重點對比</h3>
-        <div class="slots-grid">
-          <div class="slot highlight">
-            <div class="slot-meta"><span>去程：KTX 029 直達快車</span></div>
-            <div class="slot-title">10:58 首爾站 ➔ 13:06 慶州站 (2小時8分)</div>
-            <div class="slot-body">行車時間最短！朝早可在弘大悠閒食早餐買紫菜飯卷上火車享用，抵達慶州時間正好趕在新羅製麵下午休息前入座。</div>
-          </div>
-          <div class="slot highlight">
-            <div class="slot-meta"><span>回程：KTX 028 直達快車</span></div>
-            <div class="slot-title">10:24 慶州站 ➔ 12:33 首爾站 (2小時9分)</div>
-            <div class="slot-body">12:33 抵達首爾站，13:00 前就能在 B2 樓辦妥市區預辦登機與行李直掛，多出 4 小時無負擔的首爾黃金採購時間！</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: SAFETY & CHECKLIST -->
-    <section id="tab-safety" class="hidden">
-      <div class="panel">
-        <h3>🛡️ 行前安全、防護與必備核對表</h3>
-        <label class="checklist-item">
-          <input type="checkbox" checked>
-          <span><strong>AirTag / 藍牙追蹤器</strong>：放入大行李箱、背包及車匙，防寄艙與搭車丟失。</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" checked>
-          <span><strong>防偷窺 / 紅外線針孔探測器</strong>：入住 Airbnb/酒店第一時間檢查浴室、電視機頂盒與插座。</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" checked>
-          <span><strong>不透光貼紙仔 / 圓形膠紙</strong>：遮蓋房內可疑小孔、鏡頭小燈及標記私人物品。</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" checked>
-          <span><strong>Naver Map &amp; Kakao T App</strong>：在香港用本地電話註冊綁定海外信用卡。</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox" checked>
-          <span><strong>CatchTable Global App</strong>：D2 遠程排 Mimiok，並預訂 Doughroom 及 Osteria Sam Kim。</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox">
-          <span><strong>Merino Wool 羊毛襪 3 對</strong>：配搭 Salomon XT-6 GTX，戶外步行雙腳保暖關鍵。</span>
-        </label>
-        <label class="checklist-item">
-          <input type="checkbox">
-          <span><strong>韓國兩腳圓插轉插頭 (220V 4.8mm) &amp; 國際車牌 IDP 正本</strong>。</span>
-        </label>
-      </div>
-
-      <div class="panel">
-        <h3>🧥 初冬洋蔥式穿搭指南 (室內 24°C vs 室外 0°C)</h3>
-        <div class="slots-grid">
-          <div class="slot">
-            <div class="slot-title">1. 貼身層</div>
-            <div class="slot-body">HEATTECH 背心 + 短袖 Tee。背心防止腋下悶汗，短袖吸收汗水，進入暖氣室內脫下外套毫不尷尬。</div>
-          </div>
-          <div class="slot">
-            <div class="slot-title">2. 中層</div>
-            <div class="slot-body">衛衣 / 開胸冷衫 / 輕羽絨背心。鎖住核心體溫。慶州湖畔或浦項吹大風時外套內加一件無領輕羽絨背心。</div>
-          </div>
-          <div class="slot">
-            <div class="slot-title">3. 外層</div>
-            <div class="slot-body">OFFLINE By Aerie 絲絨外套。全開胸拉鏈極方便穿脫，入室內一秒拉開拉鏈散熱。</div>
-          </div>
-          <div class="slot">
-            <div class="slot-title">4. 配件</div>
-            <div class="slot-body">Salomon XT-6 GTX + 羊毛襪。防風防水阻隔冰冷地面，厚圍巾封死領口，冷帽護耳。</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CONVERTER -->
-    <section id="tab-converter" class="hidden">
-      <div class="panel">
-        <h3>💰 韓圜 (KRW) ⇄ 港幣 (HKD) 即時換算器</h3>
-        <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 1rem;">基準匯率參考：1 HKD ≈ 172 KRW</p>
-        <div class="calc-flex">
-          <div class="calc-input-wrap">
-            <label>韓圜 (₩ KRW)</label>
-            <input type="number" id="inputKrw" value="50000" oninput="convertVal('krw')">
-          </div>
-          <div class="calc-input-wrap">
-            <label>港幣 ($ HKD)</label>
-            <input type="number" id="inputHkd" value="290.7" oninput="convertVal('hkd')" style="color:#0284c7;">
-          </div>
-        </div>
-        <div class="calc-btn-group">
-          <button class="calc-preset" onclick="setPreset(15000)">₩15,000 (Mimiok米線)</button>
-          <button class="calc-preset" onclick="setPreset(26000)">₩26,000 (新羅製麵章魚)</button>
-          <button class="calc-preset" onclick="setPreset(50000)">₩50,000 (二人烤肉)</button>
-          <button class="calc-preset" onclick="setPreset(120000)">₩120,000 (Doughroom/韓牛)</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    function showTab(tabName) {
-      document.getElementById('tab-itinerary').classList.add('hidden');
-      document.getElementById('tab-rental').classList.add('hidden');
-      document.getElementById('tab-safety').classList.add('hidden');
-      document.getElementById('tab-converter').classList.add('hidden');
-
-      const tabs = ['itinerary', 'rental', 'safety', 'converter'];
-      tabs.forEach(function(t) {
-        var btn = document.getElementById('btn-tab-' + t);
-        if (btn) btn.classList.remove('active');
-      });
-
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-      var activeBtn = document.getElementById('btn-tab-' + tabName);
-      if (activeBtn) activeBtn.classList.add('active');
-    }
-
-    function filterDays(day, elem) {
-      var chips = document.querySelectorAll('.chip');
-      chips.forEach(function(c) { c.classList.remove('active'); });
-      if (elem) elem.classList.add('active');
-
-      var cards = document.querySelectorAll('.day-card');
-      cards.forEach(function(card) {
-        if (day === 'all' || card.getAttribute('data-day') === String(day)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trip to Da Nang - 峴港之旅行程</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1E293B',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
         }
-      });
-    }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-active {
+            background-color: #1E293B;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.15);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="pb-24 max-w-md mx-auto min-h-screen relative shadow-2xl bg-slate-50 border-x border-slate-200">
 
-    function copyText(text, name) {
-      var el = document.createElement('textarea');
-      el.value = text;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80 px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold shadow-md shadow-blue-500/30">
+                    <i class="fa-solid fa-plane-departure text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-lg leading-tight">Trip to Da Nang</h1>
+                    <p class="text-xs text-slate-500 flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot text-red-500"></i> 越南 峴港 & 會安
+                    </p>
+                </div>
+            </div>
+            <button onclick="openCalcModal()" class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-200 hover:bg-emerald-100 transition active:scale-95">
+                <i class="fa-solid fa-calculator text-emerald-600"></i>
+                <span>匯率轉換</span>
+            </button>
+        </div>
 
-      var toast = document.getElementById('toast');
-      toast.innerText = name + ' 韓文名已複製！';
-      toast.classList.add('show');
-      setTimeout(function() {
-        toast.classList.remove('show');
-      }, 2000);
-    }
+        <!-- 日期選擇頁籤 -->
+        <div class="flex space-x-2 mt-3 overflow-x-auto hide-scrollbar py-1">
+            <button onclick="switchTab('sat')" id="tab-sat" class="tab-btn flex-shrink-0 px-4 py-2 rounded-xl font-semibold text-xs transition-all duration-200 text-slate-600 bg-white border border-slate-200">
+                Sat 9/12
+            </button>
+            <button onclick="switchTab('sun')" id="tab-sun" class="tab-btn flex-shrink-0 px-4 py-2 rounded-xl font-semibold text-xs transition-all duration-200 text-slate-600 bg-white border border-slate-200">
+                Sun 9/13
+            </button>
+            <button onclick="switchTab('mon')" id="tab-mon" class="tab-btn flex-shrink-0 px-4 py-2 rounded-xl font-semibold text-xs transition-all duration-200 text-slate-600 bg-white border border-slate-200">
+                Mon 9/14
+            </button>
+            <button onclick="switchTab('tue')" id="tab-tue" class="tab-btn flex-shrink-0 px-4 py-2 rounded-xl font-semibold text-xs transition-all duration-200 text-slate-600 bg-white border border-slate-200">
+                Tue 9/15
+            </button>
+        </div>
+    </header>
 
-    var RATE = 172;
-    function convertVal(type) {
-      var krwEl = document.getElementById('inputKrw');
-      var hkdEl = document.getElementById('inputHkd');
-      if (type === 'krw') {
-        var k = parseFloat(krwEl.value) || 0;
-        hkdEl.value = (k / RATE).toFixed(1);
-      } else {
-        var h = parseFloat(hkdEl.value) || 0;
-        krwEl.value = Math.round(h * RATE);
-      }
-    }
+    <!-- 簡易匯率快速參考條 -->
+    <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-4 py-2 text-xs flex justify-between items-center shadow-inner">
+        <div class="flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-coins text-amber-300"></i>
+            <span>概算：100k VND ≈ <strong id="quick-twd">128</strong> TWD / <strong id="quick-hkd">31</strong> HKD</span>
+        </div>
+        <button onclick="openCalcModal()" class="underline text-emerald-100 hover:text-white font-semibold">試算</button>
+    </div>
 
-    function setPreset(v) {
-      document.getElementById('inputKrw').value = v;
-      convertVal('krw');
-    }
-  </script>
+    <!-- 每日說明標頭卡片 -->
+    <div class="px-4 pt-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex justify-between items-center" id="day-header">
+            <!-- 由 JS 動態填入 -->
+        </div>
+    </div>
+
+    <!-- 行程卡片容器 -->
+    <main class="p-4 space-y-3" id="itinerary-list">
+        <!-- 卡片將由 JavaScript 動態生成 -->
+    </main>
+
+    <!-- 底部導覽列 -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-6 py-2 flex justify-around items-center z-30 shadow-lg">
+        <button onclick="scrollToTop()" class="flex flex-col items-center text-blue-600 font-medium text-xs py-1">
+            <i class="fa-solid fa-map-location-dot text-lg mb-0.5"></i>
+            <span>行程路線</span>
+        </button>
+        <button onclick="openCalcModal()" class="flex flex-col items-center text-slate-400 hover:text-slate-600 font-medium text-xs py-1">
+            <i class="fa-solid fa-money-bill-transfer text-lg mb-0.5"></i>
+            <span>匯率轉換</span>
+        </button>
+        <a href="https://maps.google.com" target="_blank" class="flex flex-col items-center text-slate-400 hover:text-slate-600 font-medium text-xs py-1">
+            <i class="fa-solid fa-compass text-lg mb-0.5"></i>
+            <span>Google地圖</span>
+        </a>
+    </nav>
+
+    <!-- 匯率轉換器 Modal -->
+    <div id="calc-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-6 shadow-2xl transform translate-y-full sm:translate-y-0 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            
+            <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-800">越南盾匯率轉換器</h2>
+                </div>
+                <button onclick="closeCalcModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 輸入金額 (VND) -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">輸入金額 (VND 越南盾)</label>
+                    <div class="relative">
+                        <input type="number" id="vnd-input" placeholder="例如: 100000" value="100000" oninput="calculateCurrency()" class="w-full text-2xl font-bold bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 pl-4 pr-16">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">VND</span>
+                    </div>
+                </div>
+
+                <!-- 快速金額按鈕 -->
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="setVnd(50000)" class="py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 rounded-lg text-xs font-semibold transition">50k</button>
+                    <button onclick="setVnd(100000)" class="py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 rounded-lg text-xs font-semibold transition">100k</button>
+                    <button onclick="setVnd(200000)" class="py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 rounded-lg text-xs font-semibold transition">200k</button>
+                    <button onclick="setVnd(500000)" class="py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 rounded-lg text-xs font-semibold transition">500k</button>
+                </div>
+
+                <!-- 換算小撇步 -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                    <div>
+                        <strong>換算心算小撇步：</strong><br>
+                        去 3 個 0 再乘以 <strong>1.28</strong> ≈ 新台幣 (TWD)<br>
+                        去 3 個 0 再除以 <strong>3.2</strong> ≈ 港幣 (HKD)
+                    </div>
+                </div>
+
+                <!-- 換算結果卡片 -->
+                <div class="space-y-2 pt-2">
+                    <!-- TWD -->
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🇹🇼</span>
+                            <span class="font-semibold text-sm text-slate-700">新台幣 (TWD)</span>
+                        </div>
+                        <span id="twd-result" class="text-xl font-extrabold text-emerald-600">NT$ 128</span>
+                    </div>
+
+                    <!-- HKD -->
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🇭🇰</span>
+                            <span class="font-semibold text-sm text-slate-700">港幣 (HKD)</span>
+                        </div>
+                        <span id="hkd-result" class="text-xl font-extrabold text-blue-600">HK$ 31.25</span>
+                    </div>
+
+                    <!-- USD -->
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🇺🇸</span>
+                            <span class="font-semibold text-sm text-slate-700">美金 (USD)</span>
+                        </div>
+                        <span id="usd-result" class="text-xl font-extrabold text-slate-700">$ 4.00</span>
+                    </div>
+                </div>
+
+                <button onclick="closeCalcModal()" class="w-full py-3 bg-slate-800 text-white rounded-xl font-bold text-sm shadow-md hover:bg-slate-900 transition">
+                    關閉
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        // 最終靜態行程資料
+        const itineraryData = {
+            sat: {
+                dateTitle: "Sat 9/12",
+                subtitle: "市區探索與龍橋夜景",
+                stats: "2 hrs 2 mins, 16 km",
+                items: [
+                    {
+                        name: "Lighthouse",
+                        desc: "工業風質感精品咖啡店，環境寬洋舒適，適合落機後歎杯咖啡歇腳。",
+                        type: "Coffee shop",
+                        typeBg: "bg-amber-100 text-amber-800",
+                        openTime: "7:30–22:00",
+                        mapQuery: "Lighthouse Coffee Da Nang"
+                    },
+                    {
+                        name: "Four Points by Sheraton Danang",
+                        desc: "五星級海景酒店，位於美溪沙灘第一排，視野遼闊且設施完善豪華。",
+                        type: "Hotel",
+                        typeBg: "bg-blue-100 text-blue-800",
+                        openTime: "Check-in",
+                        mapQuery: "Four Points by Sheraton Danang"
+                    },
+                    {
+                        name: "GO! Đà Nẵng",
+                        desc: "峴港大型量販賣場超市，買越南腰果、咖啡豆及各類伴手禮首選。",
+                        type: "Supermarket",
+                        typeBg: "bg-emerald-100 text-emerald-800",
+                        openTime: "8:00–22:00",
+                        mapQuery: "GO! Da Nang Supermarket"
+                    },
+                    {
+                        name: "WONDERLUST - Coffee & Souvenir",
+                        desc: "複合式白色文青咖啡館，兼賣文創周邊小物與質感紀念品。",
+                        type: "Coffee shop",
+                        typeBg: "bg-amber-100 text-amber-800",
+                        openTime: "8:00–19:30",
+                        mapQuery: "WONDERLUST Coffee & Souvenir Da Nang"
+                    },
+                    {
+                        name: "Mộc quán Seafood Đà Nẵng",
+                        desc: "峴港超人氣海鮮大排檔，環境乾淨且海鮮新鮮現煮，CP值極高。",
+                        type: "Seafood restaurant",
+                        typeBg: "bg-cyan-100 text-cyan-800",
+                        openTime: "10:30–22:30",
+                        booking: "Booked via WhatsApp (18:00 - 19:30)",
+                        mapQuery: "Moc quan Seafood Da Nang"
+                    },
+                    {
+                        name: "Dragon Bridge (龍橋)",
+                        desc: "峴港地標大橋，週末晚上 9:00 會展現震撼的龍頭噴火噴水秀。",
+                        type: "Bridge",
+                        typeBg: "bg-indigo-100 text-indigo-800",
+                        openTime: "Open 24 hours",
+                        mapQuery: "Dragon Bridge Da Nang"
+                    },
+                    {
+                        name: "Duy Tịnh Rooftop Bar Đà Nẵng",
+                        desc: "絕佳高空露天酒吧，能一覽韓江夜景與龍橋噴火表演。",
+                        type: "Cocktail bar",
+                        typeBg: "bg-purple-100 text-purple-800",
+                        openTime: "16:30–23:30",
+                        note: "Dragon Bridge Fire Show view",
+                        mapQuery: "Duy Tinh Rooftop Bar Da Nang"
+                    }
+                ]
+            },
+            sun: {
+                dateTitle: "Sun 9/13",
+                subtitle: "市區打卡與會安古鎮一日遊",
+                stats: "1 hr 10 mins, 38 km",
+                items: [
+                    {
+                        name: "Da Nang Cathedral (峴港粉紅教堂)",
+                        desc: "粉紅夢幻哥德式教堂，法國殖民時期建築，必去打卡熱點。",
+                        type: "Scenic spot",
+                        typeBg: "bg-purple-100 text-purple-800",
+                        openTime: "6:00–17:00",
+                        mapQuery: "Da Nang Cathedral"
+                    },
+                    {
+                        name: "Star Kitchen Souvenir Gift Shop - Danang",
+                        desc: "日系質感伴手禮店，必買精緻鳳梨酥、越南咖啡與禮盒手信。",
+                        type: "Souvenir shop",
+                        typeBg: "bg-emerald-100 text-emerald-800",
+                        openTime: "9:00–21:00",
+                        mapQuery: "Star Kitchen Souvenir Gift Shop Da Nang"
+                    },
+                    {
+                        name: "Pizza 4P's Indochina Da Nang",
+                        desc: "越南超人氣日系窯烤披薩，主打自家手工新鮮布拉塔起司（Burrata）。",
+                        type: "Pizza restaurant",
+                        typeBg: "bg-rose-100 text-rose-800",
+                        openTime: "10:00–22:00",
+                        mapQuery: "Pizza 4P's Indochina Da Nang"
+                    },
+                    {
+                        name: "Old Town (會安古鎮)",
+                        desc: "世界文化遺產，滿街黃色古老建築與五彩燈籠，夜景極富詩意。",
+                        type: "Scenic spot",
+                        typeBg: "bg-purple-100 text-purple-800",
+                        openTime: "全天開放",
+                        mapQuery: "Hoi An Ancient Town"
+                    },
+                    {
+                        name: "Uncle huan coffee",
+                        desc: "會安古鎮風情咖啡館，特色蛋咖啡（Egg Coffee）香醇濃郁。",
+                        type: "Coffee shop",
+                        typeBg: "bg-amber-100 text-amber-800",
+                        openTime: "7:00–23:30",
+                        mapQuery: "Uncle huan coffee Hoi An"
+                    },
+                    {
+                        name: "Madam Khanh - The Banh Mi Queen",
+                        desc: "被譽為「法包女王」的名店，外皮酥脆、餡料滿溢的必吃越南法包。",
+                        type: "Sandwich shop",
+                        typeBg: "bg-orange-100 text-orange-800",
+                        openTime: "6:30–21:00",
+                        mapQuery: "Madam Khanh - The Banh Mi Queen"
+                    },
+                    {
+                        name: "HOME Hoi An",
+                        desc: "古宅改造的精緻越南料理餐廳，氣氛高雅且經典菜色口味細緻。",
+                        type: "Vietnamese restaurant",
+                        typeBg: "bg-red-100 text-red-800",
+                        openTime: "11:30–22:00",
+                        booking: "Booked 18:00 via email",
+                        mapQuery: "HOME Hoi An Vietnamese Restaurant"
+                    }
+                ]
+            },
+            mon: {
+                dateTitle: "Mon 9/14",
+                subtitle: "五行山與特色美食咖啡",
+                stats: "1 hr 10 mins, 42 km",
+                items: [
+                    {
+                        name: "NU ĐỒ",
+                        desc: "名廚主理的特色廣南麵（Mì Quảng）店，傳統美食現代精緻呈現。",
+                        type: "Vietnamese restaurant",
+                        typeBg: "bg-red-100 text-red-800",
+                        openTime: "10:00–21:00",
+                        booking: "Booked via Facebook at 12:30pm",
+                        mapQuery: "NU DO Da Nang"
+                    },
+                    {
+                        name: "Roost Coffee Roasters | Da Nang",
+                        desc: "自烘精品咖啡烘焙工坊，手沖品質極佳，氣氛悠閒寧靜。",
+                        type: "Coffee shop",
+                        typeBg: "bg-amber-100 text-amber-800",
+                        openTime: "7:00–22:00",
+                        mapQuery: "Roost Coffee Roasters Da Nang"
+                    },
+                    {
+                        name: "The Marble Mountains (五行山)",
+                        desc: "五座石灰岩大理石山峰，包含天然玄空洞穴與壯觀古寺名勝。",
+                        type: "Scenic spot",
+                        typeBg: "bg-emerald-100 text-emerald-800",
+                        openTime: "7:00–17:30",
+                        mapQuery: "The Marble Mountains Da Nang"
+                    },
+                    {
+                        name: "Mayaca Garden Coffee",
+                        desc: "綠意盎然的庭園式咖啡館，彷彿置身熱帶雨林，極具放鬆感。",
+                        type: "Cafe",
+                        typeBg: "bg-amber-100 text-amber-800",
+                        openTime: "6:00–23:00",
+                        mapQuery: "Mayaca Garden Coffee Da Nang"
+                    },
+                    {
+                        name: "Le Comptoir",
+                        desc: "高端法式小酒館，經典道地法式料理與優質葡萄酒搭配。",
+                        type: "French restaurant",
+                        typeBg: "bg-blue-100 text-blue-800",
+                        openTime: "17:00–21:00",
+                        booking: "Booked 20:30 via email",
+                        mapQuery: "Le Comptoir Da Nang"
+                    }
+                ]
+            },
+            tue: {
+                dateTitle: "Tue 9/15",
+                subtitle: "米其林推薦與咖啡巡禮",
+                stats: "31 mins, 7 km",
+                items: [
+                    {
+                        name: "Bếp Cuốn Đà Nẵng - Michelin Selected 2025",
+                        desc: "榮獲米其林指南入選，主打道地越南春捲組合與傳統卷餅。",
+                        type: "Vietnamese restaurant",
+                        typeBg: "bg-red-100 text-red-800",
+                        openTime: "10:30–21:00",
+                        booking: "Booked via Facebook (13:00)",
+                        mapQuery: "Bep Cuon Da Nang"
+                    },
+                    {
+                        name: "PASSPORT Coffee Roastery",
+                        desc: "專業自烘咖啡工作室，提供多元產區單品豆，咖啡迷別錯過。",
+                        type: "Cafe",
+                        typeBg: "bg-amber-100 text-amber-800",
+                        openTime: "7:00–22:00",
+                        mapQuery: "PASSPORT Coffee Roastery Da Nang"
+                    }
+                ]
+            }
+        };
+
+        let currentTab = 'sat';
+
+        window.onload = function() {
+            switchTab('sat');
+            calculateCurrency();
+        };
+
+        // 切換日期標籤
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('bg-white', 'text-slate-600');
+            }
+
+            renderItinerary(tabKey);
+        }
+
+        // 渲染行程列表
+        function renderItinerary(tabKey) {
+            const data = itineraryData[tabKey];
+            if (!data) return;
+            
+            // 渲染 Header
+            const headerContainer = document.getElementById('day-header');
+            headerContainer.innerHTML = `
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-800">${data.dateTitle}</h2>
+                    <p class="text-xs text-slate-500 font-medium mt-0.5">${data.subtitle}</p>
+                </div>
+                <div class="text-right">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">
+                        <i class="fa-solid fa-route mr-1"></i> ${data.stats}
+                    </span>
+                </div>
+            `;
+
+            // 渲染卡片
+            const container = document.getElementById('itinerary-list');
+            let html = '';
+
+            data.items.forEach((item, index) => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+
+                html += `
+                    <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200/60 transition-all">
+                        <!-- 頂部與標籤 -->
+                        <div class="flex justify-between items-center gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                                    ${index + 1}
+                                </span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md ${item.typeBg || 'bg-slate-100 text-slate-800'}">
+                                    ${item.type || 'Other'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 行程名稱與簡介 -->
+                        <div class="mt-1">
+                            <h3 class="font-bold text-slate-800 text-base leading-snug">${item.name}</h3>
+                            
+                            ${item.desc ? `
+                                <p class="text-xs text-slate-600 font-medium mt-1.5 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-quote-left text-[10px] text-blue-400 mr-1"></i>${item.desc}
+                                </p>
+                            ` : ''}
+
+                            <div class="mt-2.5 space-y-1 text-xs text-slate-500">
+                                ${item.openTime ? `
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-regular fa-clock text-slate-400"></i>
+                                        <span>營業時間: ${item.openTime}</span>
+                                    </div>
+                                ` : ''}
+
+                                ${item.booking ? `
+                                    <div class="flex items-center gap-1.5 text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-md w-fit mt-1">
+                                        <i class="fa-solid fa-calendar-check"></i>
+                                        <span>${item.booking}</span>
+                                    </div>
+                                ` : ''}
+
+                                ${item.note ? `
+                                    <div class="flex items-center gap-1.5 text-purple-600 font-medium mt-1">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span>${item.note}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Google Maps 導航按鈕 -->
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <a href="${mapsUrl}" target="_blank" class="w-full py-2.5 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-98">
+                                <i class="fa-solid fa-location-arrow text-emerald-400"></i>
+                                <span>在 Google Maps 開啟導航</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // 匯率計算 Modal
+        function openCalcModal() {
+            const modal = document.getElementById('calc-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function closeCalcModal() {
+            const modal = document.getElementById('calc-modal');
+            modal.querySelector('div').classList.add('translate-y-full');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 匯率計算邏輯
+        function calculateCurrency() {
+            const vnd = parseFloat(document.getElementById('vnd-input').value) || 0;
+            const rateTwd = 780;
+            const rateHkd = 3200;
+            const rateUsd = 25000;
+
+            const twd = (vnd / rateTwd).toFixed(0);
+            const hkd = (vnd / rateHkd).toFixed(2);
+            const usd = (vnd / rateUsd).toFixed(2);
+
+            document.getElementById('twd-result').innerText = `NT$ ${Number(twd).toLocaleString()}`;
+            document.getElementById('hkd-result').innerText = `HK$ ${Number(hkd).toLocaleString()}`;
+            document.getElementById('usd-result').innerText = `$ ${Number(usd).toLocaleString()}`;
+
+            document.getElementById('quick-twd').innerText = (100000 / rateTwd).toFixed(0);
+            document.getElementById('quick-hkd').innerText = (100000 / rateHkd).toFixed(0);
+        }
+
+        function setVnd(amount) {
+            document.getElementById('vnd-input').value = amount;
+            calculateCurrency();
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
 </body>
 </html>
